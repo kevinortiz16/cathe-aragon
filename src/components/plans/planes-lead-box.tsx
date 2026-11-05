@@ -2,30 +2,48 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/format";
 import { SubscribeForm } from "@/components/forms/subscribe-form";
+import { FreeTemplateForm } from "@/components/free-template/free-template-form";
+import { isFreeTemplateCity, type FreeTemplateCity } from "@/lib/free-template/config";
+import { getFreeProductsByCity, isPromoActive } from "@/lib/free-template/server";
 
-// Caja de conversión para /planes: promociona la plantilla más reciente
-// y, al lado, pide el email para recibir los planes de cada semana.
-export async function PlanesLeadBox({ source }: { source: string }) {
+// Caja de conversión para /planes. Mientras dure la promo, pide ciudad + correo
+// para mandar la plantilla gratis (en /planes/[city] la ciudad viene elegida).
+// Sin promo: el formulario de siempre para recibir los planes de cada semana.
+export async function PlanesLeadBox({ source, city }: { source: string; city?: string }) {
   const supabase = await createClient();
-  const { data: product } = await supabase
-    .from("products")
-    .select("name, slug, description, price_cents, currency")
-    .eq("active", true)
-    .eq("product_type", "digital")
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  const [{ data: product }, promo, freeByCity] = await Promise.all([
+    supabase
+      .from("products")
+      .select("name, slug, description, price_cents, currency")
+      .eq("active", true)
+      .eq("product_type", "digital")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    isPromoActive(),
+    getFreeProductsByCity(),
+  ]);
+
+  const availableCities = Object.keys(freeByCity) as FreeTemplateCity[];
 
   return (
     <section className="rounded-3xl bg-tatakoa-charcoal text-white p-6 md:p-10 grid gap-8 md:grid-cols-2 md:items-center">
-      <SubscribeForm
-        source={source}
-        tone="dark"
-        title="Los planes de la semana, en tu correo"
-        text="Cada semana te mandamos los mejores planes de DC, New York y Miami antes del fin de semana."
-        buttonLabel="Quiero los planes"
-        successText="¡Listo! Te escribimos antes del fin de semana."
-      />
+      {promo ? (
+        <FreeTemplateForm
+          source={source}
+          availableCities={availableCities}
+          defaultCity={isFreeTemplateCity(city) ? city : undefined}
+        />
+      ) : (
+        <SubscribeForm
+          source={source}
+          tone="dark"
+          title="Los planes de la semana, en tu correo"
+          text="Cada semana te mandamos los mejores planes de DC, New York y Miami antes del fin de semana."
+          buttonLabel="Quiero los planes"
+          successText="¡Listo! Te escribimos antes del fin de semana."
+        />
+      )}
       {product && (
         <Link
           href={`/tienda/${product.slug}`}

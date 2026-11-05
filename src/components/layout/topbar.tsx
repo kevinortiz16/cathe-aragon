@@ -11,12 +11,12 @@ export function Topbar() {
           <Link href="/planes" className="hover:text-tatakoa-white transition-colors">
             Planes de la semana →
           </Link>
-          <Link href="/cuenta/compras" className="flex items-center gap-1.5 hover:text-tatakoa-white transition-colors">
+          <Link href="/cuenta/descargas" className="flex items-center gap-1.5 hover:text-tatakoa-white transition-colors">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
             </svg>
-            Mis compras
+            Mis descargas
           </Link>
         </div>
       </div>

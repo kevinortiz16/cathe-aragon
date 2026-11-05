@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { formatPrice } from "@/lib/format";
 import { DownloadButton } from "@/components/tienda/download-button";
 
@@ -16,7 +17,11 @@ export default async function ComprasPage() {
     redirect("/login?next=/cuenta/compras");
   }
 
-  const { data: orders, error } = await supabase
+  // Órdenes con el cliente admin, filtradas por el usuario de la sesión.
+  // El join a products no depende de RLS: un producto desactivado sigue
+  // apareciendo para quien ya lo compró.
+  const admin = createAdminClient();
+  const { data: orders, error } = await admin
     .from("orders")
     .select("id, status, amount_cents, created_at, products(id, name, slug, file_format)")
     .eq("user_id", user.id)

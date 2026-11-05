@@ -60,7 +60,7 @@ export default async function CityPlansPage({ params }: PageProps) {
       </div>
 
       <div className="mt-12">
-        <PlanesLeadBox source={`planes-${slug}`} />
+        <PlanesLeadBox source={`planes-${slug}`} city={slug} />
       </div>
     </div>
   );
