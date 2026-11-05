@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SUBSCRIBE_DISABLED_MESSAGE, SUBSCRIBE_ENABLED } from "@/lib/flags";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { clientIp, verifyTurnstile } from "@/lib/turnstile";
@@ -20,6 +21,14 @@ const MSG_SENT = "Si el correo es válido, te llega un enlace para entrar en uno
 const generic = () => NextResponse.json({ success: true, message: MSG_SENT });
 
 export async function POST(request: Request) {
+  // Flujo nuevo apagado (ver src/lib/flags.ts): no se toca la base ni se envían correos.
+  if (!SUBSCRIBE_ENABLED) {
+    return NextResponse.json(
+      { error: SUBSCRIBE_DISABLED_MESSAGE },
+      { status: 503, headers: { "Retry-After": "86400", "Cache-Control": "no-store" } }
+    );
+  }
+
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json({ error: "Escribe un email válido" }, { status: 400 });

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 import { PlanesDropdown } from "./planes-dropdown";
 import { AccountDropdown } from "./account-dropdown";
 import type { User } from "@supabase/supabase-js";
@@ -209,13 +210,15 @@ export function Navbar() {
             <li className="border-t border-white/10 mt-3 pt-3">
               {user ? (
                 <>
-                  <Link
-                    href="/cuenta/descargas"
-                    onClick={() => setOpen(false)}
-                    className="block text-white/90 hover:bg-white/10 rounded-full px-4 py-2.5 transition-colors"
-                  >
-                    Mis descargas
-                  </Link>
+                  {SUBSCRIBE_ENABLED && (
+                    <Link
+                      href="/cuenta/descargas"
+                      onClick={() => setOpen(false)}
+                      className="block text-white/90 hover:bg-white/10 rounded-full px-4 py-2.5 transition-colors"
+                    >
+                      Mis descargas
+                    </Link>
+                  )}
                   <Link
                     href="/cuenta/compras"
                     onClick={() => setOpen(false)}

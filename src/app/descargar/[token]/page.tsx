@@ -5,6 +5,7 @@ import { FreeTemplateDownloadButton } from "@/components/free-template/download-
 import { checkAccess } from "@/lib/free-template/server";
 import { BuyOffer } from "@/components/free-template/buy-offer";
 import { MAX_FREE_DOWNLOADS } from "@/lib/free-template/config";
+import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 
 // Solo lectura: valida el token y muestra un botón. NO cambia ningún estado,
 // porque los escáneres de correo abren los enlaces automáticamente.
@@ -41,11 +42,13 @@ export default async function DescargarPage({ params }: PageProps) {
         <Shell title="Este enlace no es válido">
           <p>
             Puede que hayas pedido un enlace nuevo (el anterior deja de funcionar) o que esté incompleto.
-            Revisa el correo más reciente o pide la plantilla otra vez.
+            Revisa el correo más reciente{SUBSCRIBE_ENABLED ? " o pide la plantilla otra vez" : ""}.
           </p>
-          <div className="mt-6">
-            <Button href="/planes">Pedir mi plantilla</Button>
-          </div>
+          {SUBSCRIBE_ENABLED && (
+            <div className="mt-6">
+              <Button href="/planes">Pedir mi plantilla</Button>
+            </div>
+          )}
         </Shell>
       );
 

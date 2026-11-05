@@ -4,6 +4,7 @@ import { useState } from "react";
 import { trackEvent } from "@/components/analytics/gtag";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/forms/turnstile";
 import { CITY_LABELS } from "@/lib/cities";
+import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 import {
   CONSENT_CITY_WAITLIST,
   CONSENT_FREE_TEMPLATE,
@@ -90,6 +91,9 @@ export function FreeTemplateForm({
   }`;
   const muted = dark ? "text-white/60" : "text-tatakoa-charcoal/60";
   const accent = dark ? "text-tatakoa-sand" : "text-tatakoa-terracotta";
+
+  // POST /api/subscribe responde 503 con la bandera apagada: no mostrar el formulario.
+  if (!SUBSCRIBE_ENABLED) return null;
 
   return (
     <div className={dark ? "text-white" : "text-tatakoa-charcoal"}>

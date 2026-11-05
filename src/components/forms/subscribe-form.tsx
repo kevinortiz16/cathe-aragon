@@ -4,6 +4,7 @@ import { useState } from "react";
 import { trackEvent } from "@/components/analytics/gtag";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/forms/turnstile";
 import { CONSENT_NEWSLETTER } from "@/lib/free-template/config";
+import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 
 // Formulario de email reutilizable. `source` dice de dónde vino el email
 // (por ejemplo "planes", "inicio", "waitlist-organizadores").
@@ -28,6 +29,9 @@ export function SubscribeForm({
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const dark = tone === "dark";
+
+  // POST /api/subscribe responde 503 con la bandera apagada: no mostrar el formulario.
+  if (!SUBSCRIBE_ENABLED) return null;
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

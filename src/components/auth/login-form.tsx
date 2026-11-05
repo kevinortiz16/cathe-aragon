@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/forms/turnstile";
+import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 
 const inputClass =
   "w-full rounded-lg border border-black/10 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tatakoa-terracotta/30";
@@ -75,6 +76,9 @@ export function LoginForm({ next }: { next: string }) {
 
   return (
     <div className="space-y-6">
+      {/* "Entrar con tu correo" usa POST /api/auth/enlace: oculto con la bandera apagada. */}
+      {SUBSCRIBE_ENABLED && (
+        <>
       <form onSubmit={handleSendEmail} className="space-y-3">
         <label htmlFor="email" className="block text-sm font-medium">
           Entrar con tu correo
@@ -104,6 +108,8 @@ export function LoginForm({ next }: { next: string }) {
       <div className="flex items-center gap-3 text-xs text-tatakoa-charcoal/40">
         <span className="h-px flex-1 bg-black/10" />o<span className="h-px flex-1 bg-black/10" />
       </div>
+        </>
+      )}
 
       <Button variant="outline" onClick={handleGoogle} className="w-full">
         Continuar con Google
