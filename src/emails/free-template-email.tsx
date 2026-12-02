@@ -31,7 +31,7 @@ export function FreeTemplateEmail({
 }: FreeTemplateEmailProps) {
   return (
     <BrandLayout
-      preview={`Aquí está tu guía de ${cityName}. Gracias por llegar hasta aquí.`}
+      preview={`Aquí está tu guía de ${cityName}. No todo es trabajo.`}
       legalName={legalName}
       postalAddress={postalAddress}
       footer={
@@ -71,17 +71,22 @@ export function FreeTemplateEmail({
         <Text style={{ fontSize: 15, color: emailColors.muted, margin: 0 }}>{productName}</Text>
       </Section>
 
-      {/* 1. Cercano · 2. Gracias · 3. Quiénes somos */}
+      {/* Saludo, quiénes somos y gracias (texto de Kevin y Cathe) */}
       <Section style={{ padding: "32px 4px 0" }}>
-        <Text style={paragraph}>¡Hola!</Text>
+        <Text style={paragraph}>¡Hola! Somos Kevin y Cathe.</Text>
         <Text style={paragraph}>
-          Gracias por llegar hasta aquí. Sabemos que de un video a pedir una guía hay un paso, y que nos
-          hayas dejado tu correo significa mucho para nosotros.
+          Llegamos a este país como muchos, con ganas de trabajar y salir adelante. Y en el camino
+          aprendimos algo: no todo es trabajo.
         </Text>
         <Text style={paragraph}>
-          Somos Kevin y Cathe. Cada semana buscamos qué hacer en {cityName} para que la comunidad hispana
-          disfrute la ciudad sin pasar horas buscando: planes con buena energía, muchos gratis y casi
-          siempre en familia.
+          Este país nos acogió y nos ha dado muchas oportunidades. Y detrás de la rutina hay un mundo lleno
+          de lugares hermosos y planes que nos hacen disfrutarlo aún más.
+        </Text>
+        <Text style={paragraph}>
+          Por eso hacemos esto: para recordarnos, y recordarte, que vale la pena salir a buscarlo.
+        </Text>
+        <Text style={paragraph}>
+          Gracias por estar aquí. Esta guía es para que salgas, conozcas y disfrutes.
         </Text>
       </Section>
 
