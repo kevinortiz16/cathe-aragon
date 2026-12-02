@@ -4,7 +4,8 @@ import { Body, Column, Container, Head, Html, Img, Link, Preview, Row, Section, 
 // Marco de marca de todos los correos de TATAKOA.
 // Las imágenes viven en el bucket público `images/email` de Supabase: los
 // clientes de correo necesitan URLs absolutas y PNG/JPG (Gmail no muestra SVG).
-export const EMAIL_ASSETS_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/email`;
+// Si cambia una imagen, súbela a una carpeta nueva (v3…): Gmail guarda en caché por URL.
+export const EMAIL_ASSETS_URL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/images/email/v2`;
 
 export const emailColors = {
   charcoal: "#1F1C1A",
@@ -65,13 +66,13 @@ export function BrandLayout({
       <Preview>{preview}</Preview>
       <Body style={{ backgroundColor: emailColors.white, fontFamily: emailFonts.sans, color: emailColors.charcoal, margin: 0 }}>
         <Container style={{ maxWidth: 560, margin: "0 auto", padding: "24px 12px" }}>
-          <Section style={{ backgroundColor: emailColors.charcoal, borderRadius: "20px 20px 0 0", padding: "28px 24px", textAlign: "center" }}>
+          {/* Encabezado en JPG con su fondo: el modo oscuro del correo no lo puede invertir. */}
+          <Section style={{ backgroundColor: emailColors.charcoal, borderRadius: "20px 20px 0 0", overflow: "hidden" }}>
             <Img
-              src={`${EMAIL_ASSETS_URL}/tatakoa-logo.png`}
-              width={220}
-              height={29}
+              src={`${EMAIL_ASSETS_URL}/tatakoa-header.jpg`}
+              width={560}
               alt="TATAKOA"
-              style={{ margin: "0 auto" }}
+              style={{ width: "100%", maxWidth: 560, height: "auto", display: "block", borderRadius: "20px 20px 0 0" }}
             />
           </Section>
           <Section style={{ backgroundColor: "#ffffff", borderRadius: "0 0 20px 20px", padding: "32px 28px" }}>
