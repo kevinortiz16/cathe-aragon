@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: PageProps) {
       </p>
       {error && (
         <p className="mb-6 rounded-lg bg-red-50 text-red-700 text-sm px-4 py-3 text-center">
-          El link expiró o se abrió en otro navegador. Pide uno nuevo o usa el código del email.
+          El enlace venció o ya se usó. Pide uno nuevo.
         </p>
       )}
       <LoginForm next={safeNextPath(next)} />

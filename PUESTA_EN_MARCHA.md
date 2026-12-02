@@ -22,6 +22,10 @@ crea el índice único de órdenes y muestra el estado de RLS.
 
 ## 4. Vercel → Settings → Environment Variables
 - `NEXT_PUBLIC_SITE_URL` = `https://tatakoa.co`
+- `NEXT_PUBLIC_SUBSCRIBE_ENABLED`: **no definirla** (o cualquier valor distinto de `true`) mientras el
+  flujo de suscripción no esté listo. Con `true` se muestran los formularios (plantilla gratis,
+  "Avísame", newsletter, "Entrar con tu correo") y se activan `/api/subscribe` y `/api/auth/enlace`.
+  Se lee al compilar: cambiarla exige volver a desplegar. Ver `src/lib/flags.ts`.
 
 ## 5. Stripe → Developers → Webhooks
 El endpoint `https://tatakoa.co/api/webhooks/stripe` debe escuchar:

@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useState, useRef } from "react";
+import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 
 export function AccountDropdown({
   navLinkClass,
@@ -33,6 +34,11 @@ export function AccountDropdown({
 
       {open && (
         <div className="absolute top-full right-0 mt-1 w-44 bg-white text-tatakoa-charcoal rounded-xl shadow-lg border border-tatakoa-charcoal/10 py-2 z-50 normal-case">
+          {SUBSCRIBE_ENABLED && (
+            <Link href="/cuenta/descargas" className="block px-4 py-2 text-sm hover:bg-tatakoa-white transition-colors">
+              Mis descargas
+            </Link>
+          )}
           <Link href="/cuenta/compras" className="block px-4 py-2 text-sm hover:bg-tatakoa-white transition-colors">
             Mis compras
           </Link>

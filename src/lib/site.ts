@@ -4,6 +4,18 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://tatakoa.co"
 ).replace(/\/$/, "");
 
+// URL base para las redirecciones de Stripe (success_url / cancel_url).
+// Sale de NEXT_PUBLIC_SITE_URL, nunca del header Origin/Host de la petición
+// (lo controla el cliente). Sin la variable: localhost en desarrollo y el
+// dominio de producción en cualquier otro entorno.
+export function getCheckoutBaseUrl(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (fromEnv) return fromEnv.replace(/\/$/, "");
+  if (process.env.NODE_ENV === "development") return "http://localhost:3000";
+  console.error("[checkout] Falta NEXT_PUBLIC_SITE_URL; usando https://tatakoa.co");
+  return "https://tatakoa.co";
+}
+
 export const SITE_NAME = "TATAKOA";
 
 // Titular legal que aparece en Términos, Privacidad y Cookies.
@@ -21,3 +33,8 @@ export function safeNextPath(next: string | null | undefined, fallback = "/"): s
   }
   return next;
 }
+
+// Remitente y pie legal de los correos (CAN-SPAM exige dirección postal real).
+// Mientras COMPANY_POSTAL_ADDRESS esté vacía, los correos NO se envían.
+export const COMPANY_LEGAL_NAME = "Ureflect LLC";
+export const COMPANY_POSTAL_ADDRESS = ""; // p. ej. "1234 Main St, Suite 5, Miami, FL 33101, USA"

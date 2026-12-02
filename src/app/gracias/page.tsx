@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getStripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
-import { fulfillCheckoutSession } from "@/lib/orders/fulfill";
+import { fulfillCheckoutSession, isSessionFulfillable } from "@/lib/orders/fulfill";
 import { DownloadButton } from "@/components/tienda/download-button";
 import { PurchaseEvent } from "@/components/analytics/purchase-event";
 
@@ -39,7 +39,8 @@ export default async function GraciasPage({ searchParams }: PageProps) {
   const { data: { user } } = await supabase.auth.getUser();
   const isOwner = !!user && session.metadata?.user_id === user.id;
 
-  if (session.payment_status !== "paid") {
+  // "paid" o "no_payment_required" (cupón del 100 %); "unpaid" sigue en proceso.
+  if (!isSessionFulfillable(session)) {
     return (
       <Message
         title="Tu pago está en proceso"
