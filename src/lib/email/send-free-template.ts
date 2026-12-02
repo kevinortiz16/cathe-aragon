@@ -13,6 +13,7 @@ export async function sendFreeTemplateEmail(params: {
   unsubscribeToken: string;
   productName: string;
   cityName: string;
+  citySlug: string;
 }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
@@ -32,6 +33,7 @@ export async function sendFreeTemplateEmail(params: {
   const element = createElement(FreeTemplateEmail, {
     productName: params.productName,
     cityName: params.cityName,
+    citySlug: params.citySlug,
     downloadUrl,
     unsubscribeUrl,
     legalName: COMPANY_LEGAL_NAME,
@@ -44,7 +46,7 @@ export async function sendFreeTemplateEmail(params: {
       from,
       to: params.to,
       ...(replyTo ? { replyTo } : {}),
-      subject: `Tu plantilla gratis de ${params.cityName}`,
+      subject: `Tu guía de ${params.cityName} ya está aquí`,
       html,
       text,
       headers: { "List-Unsubscribe": `<${unsubscribeUrl}>` },

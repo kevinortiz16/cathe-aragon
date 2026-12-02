@@ -3,7 +3,7 @@ import { SUBSCRIBE_DISABLED_MESSAGE, SUBSCRIBE_ENABLED } from "@/lib/flags";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { clientIp, verifyTurnstile } from "@/lib/turnstile";
-import { getCityLabel } from "@/lib/cities";
+import { getCityLabel, normalizeCitySlug } from "@/lib/cities";
 import {
   CONSENT_CITY_WAITLIST,
   CONSENT_FREE_TEMPLATE,
@@ -109,6 +109,7 @@ export async function POST(request: Request) {
       unsubscribeToken: subscriber.unsubscribe_token,
       productName: target.productName ?? product.name,
       cityName: getCityLabel(target.city ?? city),
+      citySlug: normalizeCitySlug(target.city ?? city),
     });
 
     if (!sent) {

@@ -1,18 +1,29 @@
-import { Button, Link, Section, Text } from "@react-email/components";
-import { BrandLayout, emailButtonStyle, emailColors } from "./brand-layout";
+import { Button, Column, Img, Link, Row, Section, Text } from "@react-email/components";
+import { BrandLayout, EMAIL_ASSETS_URL, Rombo, emailButtonStyle, emailColors, emailFonts } from "./brand-layout";
 
 export interface FreeTemplateEmailProps {
   productName: string;
   cityName: string;
+  citySlug: string;
   downloadUrl: string;
   unsubscribeUrl: string;
   legalName: string;
   postalAddress: string;
 }
 
+const paragraph = { fontSize: 16, lineHeight: "26px", margin: "0 0 18px" };
+
+const INCLUDES = [
+  { color: "terracotta", text: "Los mejores planes del mes, ordenados por fecha." },
+  { color: "sand", text: "Muchos son gratis: conciertos, mercados, cultura y temporada." },
+  { color: "slate", text: "Un índice por categoría para encontrar rápido lo que buscas." },
+  { color: "terracotta", text: "Hecha para leerla cómoda desde el celular." },
+] as const;
+
 export function FreeTemplateEmail({
   productName,
   cityName,
+  citySlug,
   downloadUrl,
   unsubscribeUrl,
   legalName,
@@ -20,36 +31,119 @@ export function FreeTemplateEmail({
 }: FreeTemplateEmailProps) {
   return (
     <BrandLayout
-      preview={`Tu plantilla gratis de ${cityName} está lista`}
+      preview={`Aquí está tu guía de ${cityName}. Gracias por llegar hasta aquí.`}
       legalName={legalName}
       postalAddress={postalAddress}
       footer={
-        <Text style={{ fontSize: 12, color: emailColors.muted }}>
-          Recibes este correo porque pediste una plantilla en tatakoa.co.{" "}
+        <Text style={{ fontSize: 12, color: emailColors.muted, margin: "12px 0 0" }}>
+          Recibes este correo porque pediste la guía en tatakoa.co.{" "}
           <Link href={unsubscribeUrl} style={{ color: emailColors.muted, textDecoration: "underline" }}>
             Darme de baja
           </Link>
         </Text>
       }
     >
-      <Text style={{ fontSize: 22, fontWeight: 600, margin: "16px 0 8px" }}>
-        Tu plantilla de {cityName} está lista
-      </Text>
-      <Text style={{ fontSize: 15, lineHeight: "24px" }}>
-        Aquí tienes <strong>{productName}</strong>. Abre el enlace y toca “Descargar”.
-        El enlace es personal y vence en unos días.
-      </Text>
-      <Section style={{ textAlign: "center", margin: "24px 0" }}>
-        <Button href={downloadUrl} style={emailButtonStyle}>
-          Ir a mi descarga
-        </Button>
+      {/* Portada: foto de la ciudad + etiqueta + título */}
+      <Section style={{ backgroundColor: emailColors.cream, borderRadius: 20, padding: "24px 20px 28px", textAlign: "center" }}>
+        <Text
+          style={{
+            display: "inline-block",
+            backgroundColor: emailColors.terracotta,
+            color: "#ffffff",
+            borderRadius: 999,
+            padding: "8px 18px",
+            fontSize: 13,
+            fontWeight: 700,
+            margin: "0 0 20px",
+          }}
+        >
+          Guía del mes · {cityName}
+        </Text>
+        <Img
+          src={`${EMAIL_ASSETS_URL}/ciudad-${citySlug}.jpg`}
+          width={440}
+          alt={cityName}
+          style={{ width: "100%", maxWidth: 440, height: "auto", borderRadius: 16, margin: "0 auto" }}
+        />
+        <Text style={{ fontFamily: emailFonts.serif, fontSize: 30, lineHeight: "38px", margin: "24px 0 8px" }}>
+          Tu guía ya está lista.
+        </Text>
+        <Text style={{ fontSize: 15, color: emailColors.muted, margin: 0 }}>{productName}</Text>
       </Section>
-      <Text style={{ fontSize: 13, color: emailColors.muted }}>
-        Si el botón no funciona, copia este enlace: <Link href={downloadUrl}>{downloadUrl}</Link>
+
+      {/* 1. Cercano · 2. Gracias · 3. Quiénes somos */}
+      <Section style={{ padding: "32px 4px 0" }}>
+        <Text style={paragraph}>¡Hola!</Text>
+        <Text style={paragraph}>
+          Gracias por llegar hasta aquí. Sabemos que de un video a pedir una guía hay un paso, y que nos
+          hayas dejado tu correo significa mucho para nosotros.
+        </Text>
+        <Text style={paragraph}>
+          Somos Kevin y Cathe. Cada semana buscamos qué hacer en {cityName} para que la comunidad hispana
+          disfrute la ciudad sin pasar horas buscando: planes con buena energía, muchos gratis y casi
+          siempre en familia.
+        </Text>
+      </Section>
+
+      {/* 4. Qué vas a encontrar */}
+      <Text style={{ fontSize: 14, fontWeight: 700, color: emailColors.terracotta, margin: "12px 4px 12px" }}>
+        Lo que vas a encontrar en tu guía
       </Text>
-      <Text style={{ fontSize: 13, color: emailColors.muted }}>
-        ¿No pediste esta plantilla? Ignora este correo.
-      </Text>
+      {INCLUDES.map((item) => (
+        <Section
+          key={item.text}
+          style={{ border: `1px solid ${emailColors.cream}`, borderRadius: 14, padding: "14px 18px", marginBottom: 10 }}
+        >
+          <Row>
+            <Column style={{ width: 34, verticalAlign: "middle" }}>
+              <Rombo color={item.color} size={22} />
+            </Column>
+            <Column style={{ verticalAlign: "middle" }}>
+              <Text style={{ fontFamily: emailFonts.serif, fontSize: 17, lineHeight: "24px", margin: 0 }}>{item.text}</Text>
+            </Column>
+          </Row>
+        </Section>
+      ))}
+
+      {/* Descarga */}
+      <Section style={{ backgroundColor: emailColors.cream, borderRadius: 20, padding: "28px 24px", margin: "24px 0", textAlign: "center" }}>
+        <Text style={{ fontSize: 15, lineHeight: "24px", margin: "0 0 20px" }}>
+          Tu enlace es personal. Descárgala pronto: vence en unos días.
+        </Text>
+        <Button href={downloadUrl} style={emailButtonStyle}>
+          Descargar mi guía →
+        </Button>
+        <Text style={{ fontSize: 12, color: emailColors.muted, margin: "16px 0 0" }}>
+          ¿El botón no abre? Copia este enlace:{" "}
+          <Link href={downloadUrl} style={{ color: emailColors.muted, wordBreak: "break-all" }}>{downloadUrl}</Link>
+        </Text>
+      </Section>
+
+      {/* 5. Frase y firma */}
+      <Section style={{ backgroundColor: emailColors.charcoal, borderRadius: 20, padding: "28px 24px", textAlign: "center" }}>
+        <Text style={{ fontFamily: emailFonts.serif, fontStyle: "italic", fontSize: 22, lineHeight: "32px", color: emailColors.white, margin: 0 }}>
+          La ciudad se disfruta más cuando sabes{" "}
+          <span style={{ color: emailColors.sand }}>a dónde ir.</span>
+        </Text>
+      </Section>
+
+      <Section style={{ padding: "28px 4px 0" }}>
+        <Text style={paragraph}>Nos vemos en los planes.</Text>
+        <Text style={{ ...paragraph, margin: "0 0 4px" }}>Con cariño,</Text>
+        <Text style={{ fontFamily: emailFonts.serif, fontStyle: "italic", fontSize: 34, lineHeight: "40px", color: emailColors.terracotta, margin: "0 0 8px" }}>
+          Kevin y Cathe
+        </Text>
+        <Text style={{ fontSize: 13, color: emailColors.muted, margin: 0 }}>
+          <strong style={{ color: emailColors.charcoal, letterSpacing: 2 }}>TATAKOA</strong> · Where Every Journey Begins
+        </Text>
+      </Section>
+
+      <Section style={{ border: `1px solid ${emailColors.cream}`, borderRadius: 16, padding: "18px 20px", marginTop: 28 }}>
+        <Text style={{ fontSize: 14, lineHeight: "22px", margin: 0 }}>
+          P.D. Para que no se te escape la guía del próximo mes, mueve este correo a tu bandeja Principal
+          o respóndenos con un “hola”. Leemos todo lo que nos escriben.
+        </Text>
+      </Section>
     </BrandLayout>
   );
 }
