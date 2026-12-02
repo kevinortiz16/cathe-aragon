@@ -79,8 +79,9 @@ export function FreeTemplateEmail({
           aprendimos algo: no todo es trabajo.
         </Text>
         <Text style={paragraph}>
-          Este país nos acogió y nos ha dado muchas oportunidades. Y detrás de la rutina hay un mundo lleno
-          de lugares hermosos y planes que nos hacen disfrutarlo aún más.
+          Este país nos ha acogido y nos brinda tantas oportunidades, pero muchas veces también nos
+          envuelve en la rutina. Y detrás de esa rutina hay un mundo lleno de lugares hermosos y planes
+          que nos hacen disfrutarlo aún más.
         </Text>
         <Text style={paragraph}>
           Por eso hacemos esto: para recordarnos, y recordarte, que vale la pena salir a buscarlo.
