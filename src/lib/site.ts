@@ -37,4 +37,4 @@ export function safeNextPath(next: string | null | undefined, fallback = "/"): s
 // Remitente y pie legal de los correos (CAN-SPAM exige dirección postal real).
 // Mientras COMPANY_POSTAL_ADDRESS esté vacía, los correos NO se envían.
 export const COMPANY_LEGAL_NAME = "Ureflect LLC";
-export const COMPANY_POSTAL_ADDRESS = ""; // p. ej. "1234 Main St, Suite 5, Miami, FL 33101, USA"
+export const COMPANY_POSTAL_ADDRESS = "5751 Lumley Rd, Durham, NC 27703, USA";
