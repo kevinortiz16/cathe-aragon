@@ -17,6 +17,7 @@ export default async function PlantillasPage() {
     .select("*")
     .eq("active", true)
     .eq("product_type", "digital")
+    .eq("free_for_subscribers", false)
     .order("created_at", { ascending: false });
 
   return (

@@ -32,6 +32,7 @@ export async function POST(request: Request) {
     .from("products")
     .select("id, slug, price_cents, file_path, active, product_type")
     .eq("id", body.productId)
+    .eq("free_for_subscribers", false) // las guías por ciudad solo se envían por correo
     .maybeSingle();
 
   // Motivo exacto en los logs de Vercel (al cliente solo "no disponible").

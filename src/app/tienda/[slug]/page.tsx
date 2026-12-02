@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .select("name, description, cover_image")
     .eq("slug", slug)
     .eq("active", true)
+    .eq("free_for_subscribers", false)
     .single();
 
   if (!product) return {};
@@ -51,6 +52,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
     .select("*")
     .eq("slug", slug)
     .eq("active", true)
+    .eq("free_for_subscribers", false)
     .single();
 
   if (!data) {

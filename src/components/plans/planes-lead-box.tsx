@@ -61,6 +61,7 @@ async function getFeaturedTemplate(): Promise<FeaturedProduct | null> {
     .select("name, slug, description, price_cents, currency")
     .eq("active", true)
     .eq("product_type", "digital")
+    .eq("free_for_subscribers", false)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
