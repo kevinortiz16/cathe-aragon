@@ -31,7 +31,7 @@ const mobileSections = [
   {
     title: "Tienda",
     links: [
-      { href: "/tienda/plantillas", label: "Plantillas y guías" },
+      { href: "/tienda/plantillas", label: "Guías digitales interactivas" },
       { href: "/tienda/productos", label: "Productos" },
     ],
   },

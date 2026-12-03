@@ -42,7 +42,7 @@ export function FreeTemplateDownloadButton({ token }: { token?: string }) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Button variant="primary" onClick={handleDownload} disabled={loading}>
-        {loading ? "Preparando..." : "Descargar plantilla"}
+        {loading ? "Preparando..." : "Descargar guía"}
       </Button>
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>

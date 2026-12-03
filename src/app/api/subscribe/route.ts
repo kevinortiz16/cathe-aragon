@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     let product: { id: string; name: string } | undefined;
     if (city) {
       if (!(await isPromoActive(admin))) {
-        return NextResponse.json({ success: true, promoEnded: true, message: "La promo de plantillas gratis ya terminó." });
+        return NextResponse.json({ success: true, promoEnded: true, message: "La promo de guías gratis ya terminó." });
       }
       product = (await getFreeProductsByCity(admin))[city];
       if (!product) {

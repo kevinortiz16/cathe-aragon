@@ -44,7 +44,7 @@ export function TiendaDropdown({ navLinkClass }: { navLinkClass: string }) {
             href="/tienda/plantillas"
             className="block px-4 py-2.5 text-sm text-white/70 hover:text-tatakoa-terracotta hover:bg-white/5 transition-colors"
           >
-            Plantillas y Guías
+            Guías digitales interactivas
           </Link>
           <Link
             href="/tienda/productos"

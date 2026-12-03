@@ -5,8 +5,8 @@ import { SubscribeForm } from "@/components/forms/subscribe-form";
 import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 
 export const metadata = {
-  title: "Plantillas y Guías | Tienda TATAKOA",
-  description: "Plantillas y guías descargables para planear tus salidas y viajes: planes por ciudad, escapadas, checklists y planificadores.",
+  title: "Guías digitales interactivas | Tienda TATAKOA",
+  description: "Guías digitales interactivas para planear tus salidas y viajes: planes por ciudad, escapadas, checklists y planificadores.",
 };
 
 export default async function PlantillasPage() {
@@ -17,12 +17,11 @@ export default async function PlantillasPage() {
     .select("*")
     .eq("active", true)
     .eq("product_type", "digital")
-    .eq("free_for_subscribers", false)
     .order("created_at", { ascending: false });
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-4xl font-semibold mb-2">Plantillas y Guías</h1>
+      <h1 className="text-4xl font-semibold mb-2">Guías digitales interactivas</h1>
       <p className="text-tatakoa-charcoal/60 mb-12">
         Descargables digitales para organizar y planear tu próximo viaje.
       </p>
@@ -31,7 +30,7 @@ export default async function PlantillasPage() {
         <div className="max-w-xl rounded-3xl bg-tatakoa-sand/10 p-6 md:p-8">
           <SubscribeForm
             source="waitlist-plantillas"
-            title="Las primeras plantillas salen muy pronto"
+            title="Las primeras guías salen muy pronto"
             text="Déjanos tu email y te avisamos el día que estén disponibles."
             buttonLabel="Avísame"
             successText="¡Listo! Te avisamos el día del lanzamiento."

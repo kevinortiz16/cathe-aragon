@@ -32,12 +32,13 @@ export default function PrivacidadPage() {
     <div className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-3xl font-semibold mb-2">Política de Privacidad</h1>
       <p className="text-sm text-tatakoa-charcoal/50 mb-10">
-        Última actualización: 10 de agosto de 2026
+        Última actualización: 2 de diciembre de 2026
       </p>
 
       <div className="prose max-w-none prose-headings:font-semibold prose-a:text-tatakoa-terracotta text-tatakoa-charcoal/80 space-y-6">
         <p>
-          Este Aviso de Privacidad de <strong>{LEGAL_OWNER}</strong>{" "}
+          Este Aviso de Privacidad de <strong>{LEGAL_OWNER}</strong>, que opera
+          bajo el nombre comercial <strong>TATAKOA</strong>{" "}
           (&quot;nosotros&quot;) describe cómo y por qué podemos acceder,
           recolectar, almacenar, usar y/o compartir (&quot;procesar&quot;) tu
           información personal cuando usas nuestros servicios
@@ -250,7 +251,7 @@ export default function PrivacidadPage() {
           <li>
             <strong>Para entregar y facilitar la entrega de servicios al
             usuario</strong> — por ejemplo, procesar y entregar tus
-            plantillas compradas.
+            guías compradas.
           </li>
           <li>
             <strong>Para responder a tus consultas y ofrecerte soporte.</strong>
@@ -667,9 +668,9 @@ export default function PrivacidadPage() {
         <p>
           {LEGAL_OWNER}
           <br />
-          2425 Blueridge Ave
+          5751 Lumley Rd
           <br />
-          Silver Spring, MD 20902
+          Durham, NC 27703
           <br />
           United States
         </p>

@@ -10,7 +10,7 @@ export default function NotFound() {
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
         <Button href="/planes" variant="primary">Ver planes de la semana</Button>
-        <Button href="/tienda/plantillas" variant="outline">Ver plantillas</Button>
+        <Button href="/tienda/plantillas" variant="outline">Ver guías</Button>
       </div>
     </div>
   );

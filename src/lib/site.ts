@@ -18,12 +18,11 @@ export function getCheckoutBaseUrl(): string {
 
 export const SITE_NAME = "TATAKOA";
 
-// Titular legal que aparece en Términos, Privacidad y Cookies.
-// Cambiar aquí cuando se decida la entidad (p. ej. "TATAKOA LLC").
-export const LEGAL_OWNER = "TATAKOA";
+// Titular legal que aparece en Términos, Privacidad y Cookies: la LLC que opera la marca TATAKOA.
+export const LEGAL_OWNER = "Ureflect LLC";
 
 // Correo de contacto público (legal, soporte de compras).
-export const CONTACT_EMAIL = "infocathearagon@gmail.com";
+export const CONTACT_EMAIL = "contacto@ureflect.net";
 
 // Devuelve una ruta interna segura para redirigir después del login.
 // Solo acepta rutas que empiezan con "/" (no "//" ni URLs externas).

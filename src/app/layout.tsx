@@ -21,9 +21,9 @@ const montserrat = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "TATAKOA | Planes, guías y plantillas de viaje",
+  title: "TATAKOA | Planes y guías digitales interactivas de viaje",
   description:
-    "Planes de la semana en DC, New York y Miami, guías de viaje y plantillas para organizar tus viajes por USA.",
+    "Planes de la semana en DC, New York y Miami, y guías digitales interactivas para organizar tus viajes por USA.",
   openGraph: {
     type: "website",
     siteName: "TATAKOA",

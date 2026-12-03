@@ -36,7 +36,7 @@ export default async function ComprasPage() {
     <div className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-3xl font-semibold mb-2">Mis compras</h1>
       <p className="text-tatakoa-charcoal/60 mb-10">
-        Aquí puedes descargar las plantillas y guías que has comprado.
+        Aquí puedes descargar las guías digitales interactivas que has comprado.
       </p>
 
       {(!orders || orders.length === 0) && (

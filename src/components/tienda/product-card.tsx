@@ -5,12 +5,14 @@ import { RemoteImage } from "@/components/ui/remote-image";
 import { CARD_SIZES } from "@/lib/images";
 
 export function ProductCard({ product }: { product: Product }) {
+  // Las guías por ciudad tienen portada cuadrada (mockup del libro).
+  const square = !!product.city;
   return (
     <Link
       href={`/tienda/${product.slug}`}
       className="group block rounded-2xl border border-black/5 overflow-hidden hover:shadow-lg transition-shadow"
     >
-      <div className="relative aspect-video bg-tatakoa-sand/10 flex items-center justify-center text-tatakoa-sand/40 text-sm">
+      <div className={`relative ${square ? "aspect-square" : "aspect-video"} bg-tatakoa-sand/10 flex items-center justify-center text-tatakoa-sand/40 text-sm`}>
         {product.cover_image ? (
           <RemoteImage
             src={product.cover_image}

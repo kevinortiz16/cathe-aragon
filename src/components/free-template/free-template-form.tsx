@@ -98,12 +98,12 @@ export function FreeTemplateForm({
   return (
     <div className={dark ? "text-white" : "text-tatakoa-charcoal"}>
       <h2 className="text-xl md:text-2xl font-semibold mb-2">
-        {waitlist ? "Avísame cuando esté lista" : "Tu plantilla gratis"}
+        {waitlist ? "Avísame cuando esté lista" : "Tu guía digital interactiva gratis"}
       </h2>
       <p className={`text-sm mb-4 ${dark ? "text-white/75" : "text-tatakoa-charcoal/70"}`}>
         {waitlist
-          ? `La plantilla de ${CITY_LABELS[city]} todavía no está lista. Déjanos tu correo y te avisamos.`
-          : "Elige tu ciudad y te mandamos la plantilla al correo, junto con los planes de cada semana."}
+          ? `La guía de ${CITY_LABELS[city]} todavía no está lista. Déjanos tu correo y te avisamos.`
+          : "Elige tu ciudad y te mandamos la guía al correo, junto con los planes de cada semana."}
       </p>
 
       {status === "done" ? (
@@ -147,7 +147,7 @@ export function FreeTemplateForm({
               disabled={status === "loading" || !city || needsCaptcha}
               className="rounded-full bg-tatakoa-terracotta text-white px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60"
             >
-              {status === "loading" ? "Enviando..." : waitlist ? "Avísame" : "Quiero mi plantilla"}
+              {status === "loading" ? "Enviando..." : waitlist ? "Avísame" : "Quiero mi guía"}
             </button>
           </div>
           <Turnstile onToken={setCaptcha} resetKey={resetKey} theme={dark ? "dark" : "light"} />

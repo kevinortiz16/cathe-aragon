@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Tienda | TATAKOA",
-  description: "Plantillas descargables y productos físicos para viajeros, nómadas digitales y RV lovers.",
+  description: "Guías digitales interactivas y productos físicos para viajeros, nómadas digitales y RV lovers.",
 };
 
 export default function TiendaPage() {
@@ -19,7 +19,7 @@ export default function TiendaPage() {
           className="group rounded-3xl bg-tatakoa-terracotta/10 hover:bg-tatakoa-terracotta/20 transition-colors px-8 py-14 text-center"
         >
           <h2 className="text-2xl font-semibold mb-2 group-hover:text-tatakoa-terracotta transition-colors">
-            Plantillas y Guías
+            Guías digitales interactivas
           </h2>
           <p className="text-tatakoa-charcoal/60">
             Descargables digitales para organizar y planear tu viaje.

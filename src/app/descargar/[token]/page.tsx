@@ -42,11 +42,11 @@ export default async function DescargarPage({ params }: PageProps) {
         <Shell title="Este enlace no es válido">
           <p>
             Puede que hayas pedido un enlace nuevo (el anterior deja de funcionar) o que esté incompleto.
-            Revisa el correo más reciente{SUBSCRIBE_ENABLED ? " o pide la plantilla otra vez" : ""}.
+            Revisa el correo más reciente{SUBSCRIBE_ENABLED ? " o pide la guía otra vez" : ""}.
           </p>
           {SUBSCRIBE_ENABLED && (
             <div className="mt-6">
-              <Button href="/planes">Pedir mi plantilla</Button>
+              <Button href="/planes">Pedir mi guía</Button>
             </div>
           )}
         </Shell>
@@ -55,7 +55,7 @@ export default async function DescargarPage({ params }: PageProps) {
     case "expired":
     case "promo-ended":
       return (
-        <Shell title={state.kind === "expired" ? "Tu acceso gratis venció" : "La promo de plantillas gratis terminó"}>
+        <Shell title={state.kind === "expired" ? "Tu acceso gratis venció" : "La promo de guías gratis terminó"}>
           <BuyOffer access={state.access} />
         </Shell>
       );
@@ -71,8 +71,8 @@ export default async function DescargarPage({ params }: PageProps) {
     case "ok": {
       const { product, downloads } = state.access;
       return (
-        <Shell title={product?.name ?? "Tu plantilla"}>
-          <p>Tu plantilla gratis está lista. Toca el botón para descargarla.</p>
+        <Shell title={product?.name ?? "Tu guía"}>
+          <p>Tu guía digital interactiva está lista. Toca el botón para descargarla.</p>
           <p className="text-xs text-tatakoa-charcoal/50 mt-2">
             Te quedan {MAX_FREE_DOWNLOADS - downloads} de {MAX_FREE_DOWNLOADS} descargas.
           </p>

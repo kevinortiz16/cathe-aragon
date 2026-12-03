@@ -85,7 +85,7 @@ function FeaturedTemplateCard({ product }: { product: FeaturedProduct }) {
       className="block rounded-2xl bg-white/5 border border-white/10 p-6 hover:bg-white/10 transition-colors"
     >
       <p className="text-xs font-semibold uppercase tracking-widest text-tatakoa-sand mb-2">
-        {product.price_cents === 0 ? "Gratis" : "Plantilla destacada"}
+        {product.price_cents === 0 ? "Gratis" : "Guía digital interactiva"}
       </p>
       <p className="text-lg font-semibold">{product.name}</p>
       {product.description && (
@@ -94,7 +94,7 @@ function FeaturedTemplateCard({ product }: { product: FeaturedProduct }) {
       <p className="text-sm font-medium text-tatakoa-sand mt-3">
         {product.price_cents === 0
           ? "Descárgala gratis →"
-          : `${formatPrice(product.price_cents, product.currency)} · Ver plantilla →`}
+          : `${formatPrice(product.price_cents, product.currency)} · Ver guía →`}
       </p>
     </Link>
   );

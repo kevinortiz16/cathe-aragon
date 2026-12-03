@@ -8,7 +8,7 @@ export function BuyOffer({ access }: { access: Access }) {
   if (!p || !p.active || !p.price_cents) {
     return (
       <div className="mt-6">
-        <Button href="/tienda/plantillas" variant="outline">Ver plantillas</Button>
+        <Button href="/tienda/plantillas" variant="outline">Ver guías</Button>
       </div>
     );
   }
@@ -19,7 +19,7 @@ export function BuyOffer({ access }: { access: Access }) {
         descargarla cuando quieras desde tu cuenta.
       </p>
       <div className="mt-6">
-        <Button href={`/tienda/${p.slug}`}>Comprar plantilla</Button>
+        <Button href={`/tienda/${p.slug}`}>Comprar guía</Button>
       </div>
     </>
   );

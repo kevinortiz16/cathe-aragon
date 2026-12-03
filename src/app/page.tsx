@@ -46,7 +46,6 @@ export default async function HomePage() {
     .select("*")
     .eq("active", true)
     .eq("product_type", "digital")
-    .eq("free_for_subscribers", false)
     .order("created_at", { ascending: false })
     .limit(3);
 
@@ -81,7 +80,7 @@ export default async function HomePage() {
             Donde Cada Viaje Comienza
           </h1>
           <p className="text-white/85 text-base md:text-lg max-w-xl mx-auto mb-8">
-            Planes de la semana, guías y plantillas para viajar por USA con orden y sin estrés.
+            Planes de la semana y guías digitales interactivas para viajar por USA con orden y sin estrés.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Button href="/planes" variant="primary">
@@ -92,11 +91,30 @@ export default async function HomePage() {
               variant="outline"
               className="bg-white/10 !border-white text-white hover:!bg-white/20"
             >
-              Ver plantillas
+              Ver guías
             </Button>
           </div>
         </div>
       </section>
+
+      {/* Tienda destacada: solo cuando hay guías a la venta */}
+      {products && products.length > 0 && (
+        <section className="bg-tatakoa-sand/5 py-16">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-2xl font-semibold">Guías digitales interactivas</h2>
+              <Link href="/tienda/plantillas" className="text-sm text-tatakoa-terracotta font-medium hover:underline">
+                Ver todas →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {products.map((product: Product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Destinos destacados */}
       <section className="mx-auto max-w-6xl px-4 py-16">
@@ -212,25 +230,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* Tienda destacada: solo cuando hay plantillas a la venta */}
-      {products && products.length > 0 && (
-        <section className="bg-tatakoa-sand/5 py-16">
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-semibold">Plantillas y guías</h2>
-              <Link href="/tienda/plantillas" className="text-sm text-tatakoa-terracotta font-medium hover:underline">
-                Ver todas →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {products.map((product: Product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

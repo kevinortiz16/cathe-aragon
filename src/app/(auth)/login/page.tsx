@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: PageProps) {
     <div className="mx-auto max-w-sm px-4 py-20">
       <h1 className="text-2xl font-semibold mb-2 text-center">Inicia sesión</h1>
       <p className="text-tatakoa-charcoal/60 mb-8 text-sm text-center">
-        Para comprar y descargar tus plantillas. Sin contraseñas.
+        Para comprar y descargar tus guías. Sin contraseñas.
       </p>
       {error && (
         <p className="mb-6 rounded-lg bg-red-50 text-red-700 text-sm px-4 py-3 text-center">

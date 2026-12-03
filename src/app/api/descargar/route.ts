@@ -40,12 +40,12 @@ export async function POST(request: Request) {
 
     switch (state.kind) {
       case "invalid":
-        return NextResponse.json({ error: token !== undefined ? "Enlace no válido" : "No tienes una plantilla gratis" }, { status: 404 });
+        return NextResponse.json({ error: token !== undefined ? "Enlace no válido" : "No tienes una guía gratis" }, { status: 404 });
       case "expired":
       case "promo-ended":
         return NextResponse.json({ error: "Este acceso gratis ya venció.", reload: true }, { status: 410 });
       case "limit":
-        return NextResponse.json({ error: "Ya usaste las descargas de esta plantilla.", reload: true }, { status: 429 });
+        return NextResponse.json({ error: "Ya usaste las descargas de esta guía.", reload: true }, { status: 429 });
     }
 
     const { access } = state;

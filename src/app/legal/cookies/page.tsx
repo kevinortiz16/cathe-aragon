@@ -88,7 +88,7 @@ export default function CookiesPage() {
                 <td className="border border-black/10 p-2">Cookies de sesión de checkout</td>
                 <td className="border border-black/10 p-2">Stripe</td>
                 <td className="border border-black/10 p-2">
-                  Procesar tu pago de forma segura al comprar una plantilla
+                  Procesar tu pago de forma segura al comprar una guía
                 </td>
                 <td className="border border-black/10 p-2">
                   Duración de la sesión de pago

@@ -10,14 +10,15 @@ export default function TerminosPage() {
     <div className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-3xl font-semibold mb-2">Términos y Condiciones</h1>
       <p className="text-sm text-tatakoa-charcoal/50 mb-10">
-        Última actualización: 21 de octubre de 2026
+        Última actualización: 2 de diciembre de 2026
       </p>
 
       <div className="prose max-w-none prose-headings:font-semibold prose-a:text-tatakoa-terracotta text-tatakoa-charcoal/80 space-y-6">
         <h2>Acuerdo con nuestros términos legales</h2>
         <p>
-          Somos <strong>{LEGAL_OWNER}</strong> (&quot;la
-          Empresa&quot;, &quot;nosotros&quot;). Operamos el sitio web{" "}
+          Somos <strong>{LEGAL_OWNER}</strong>, una compañía de responsabilidad
+          limitada que opera bajo el nombre comercial <strong>TATAKOA</strong>{" "}
+          (&quot;la Empresa&quot;, &quot;nosotros&quot;). Operamos el sitio web{" "}
           <strong>tatakoa.co</strong>, así como cualquier otro producto
           o servicio relacionado que haga referencia a estos Términos
           Legales (colectivamente, los &quot;Servicios&quot;).
@@ -25,7 +26,7 @@ export default function TerminosPage() {
         <p>
           Puedes contactarnos por correo electrónico en{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> o por
-          correo postal a: 2425 Blueridge Ave, Silver Spring, MD 20902,
+          correo postal a: 5751 Lumley Rd, Durham, NC 27703,
           Estados Unidos.
         </p>
         <p>
@@ -378,11 +379,38 @@ export default function TerminosPage() {
         {/* BORRADOR — revisar con un abogado antes de publicar. */}
         <h2 id="reembolsos">19. Compras, licencia y reembolsos de productos digitales</h2>
         <p>
-          Las plantillas y guías digitales se venden en dólares
+          Las guías digitales interactivas se venden en dólares
           estadounidenses (USD) y se pagan a través de Stripe. No
-          almacenamos los datos de tu tarjeta. Tras confirmar el pago,
-          el archivo queda disponible de inmediato en la página de
-          confirmación y en &quot;Mis compras&quot;.
+          almacenamos los datos de tu tarjeta. Para comprar necesitas
+          una cuenta en tatakoa.co. Tras confirmar el pago, el archivo
+          queda disponible de inmediato en la página de confirmación y
+          en &quot;Mis compras&quot;, donde puedes volver a descargarlo
+          cuando quieras.
+        </p>
+        <p>
+          <strong>Qué incluye cada guía.</strong> Cada guía corresponde
+          a una ciudad y a un mes específicos, indicados en su nombre.
+          La compra de una guía no incluye las guías de otros meses ni
+          de otras ciudades.
+        </p>
+        <p>
+          <strong>Información de terceros.</strong> Las guías reúnen
+          eventos, lugares y actividades organizados por terceros. La
+          información se revisa al momento de publicar la guía, pero
+          las fechas, horarios, precios, disponibilidad y condiciones
+          dependen de cada organizador y pueden cambiar o cancelarse
+          sin aviso. Te recomendamos confirmar los detalles en el
+          enlace oficial de cada plan antes de asistir. No somos
+          responsables por cambios, cancelaciones ni por la experiencia
+          en eventos de terceros, y estos cambios no dan derecho a
+          reembolso.
+        </p>
+        <p>
+          <strong>Guías gratis.</strong> Cuando ofrecemos una guía gratis
+          a quienes se suscriben, el enlace de descarga se envía por
+          correo, es personal, vence a los 15 días y tiene un número
+          limitado de descargas. Las guías gratis no forman parte de
+          &quot;Mis compras&quot;.
         </p>
         <p>
           <strong>Licencia de uso.</strong> Cada compra te da una
@@ -410,9 +438,9 @@ export default function TerminosPage() {
         <p>
           {LEGAL_OWNER}
           <br />
-          2425 Blueridge Ave
+          5751 Lumley Rd
           <br />
-          Silver Spring, MD 20902
+          Durham, NC 27703
           <br />
           United States
           <br />

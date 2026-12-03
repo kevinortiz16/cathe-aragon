@@ -11,11 +11,11 @@ export function isFreeTemplateCity(value: unknown): value is FreeTemplateCity {
 // Texto de consentimiento que se MUESTRA en cada formulario. El servidor guarda
 // en subscribers.consent_text esta misma constante (no lo que mande el cliente).
 export const CONSENT_FREE_TEMPLATE =
-  "Al pedir la plantilla aceptas recibir en este correo el enlace de descarga y los planes de la semana de TATAKOA. Puedes darte de baja cuando quieras desde cualquier correo.";
+  "Al pedir la guía aceptas recibir en este correo el enlace de descarga y los planes de la semana de TATAKOA. Puedes darte de baja cuando quieras desde cualquier correo.";
 
 // Ciudad sin plantilla todavía: "Avísame cuando esté lista".
 export const CONSENT_CITY_WAITLIST =
-  "Al pedir el aviso aceptas que TATAKOA te escriba a este correo cuando la plantilla de tu ciudad esté lista, y con los planes de la semana. Puedes darte de baja cuando quieras desde cualquier correo.";
+  "Al pedir el aviso aceptas que TATAKOA te escriba a este correo cuando la guía de tu ciudad esté lista, y con los planes de la semana. Puedes darte de baja cuando quieras desde cualquier correo.";
 
 export const CONSENT_NEWSLETTER =
   "Al suscribirte aceptas recibir correos de TATAKOA. Puedes darte de baja cuando quieras desde cualquier correo.";
@@ -29,7 +29,7 @@ export const MSG_ALREADY_REGISTERED =
   "¡Ups! Este correo ya está registrado. Revisa tu bandeja de entrada y la pestaña Promociones: ahí está tu guía.";
 export const msgAlreadyResent = (cityName: string) =>
   `¡Ups! Este correo ya está registrado. Te volvimos a enviar el enlace de tu guía de ${cityName}: revisa tu bandeja de entrada y la pestaña Promociones.`;
-export const MSG_WAITLIST_DONE = "¡Listo! Te avisamos cuando la plantilla de tu ciudad esté lista.";
+export const MSG_WAITLIST_DONE = "¡Listo! Te avisamos cuando la guía de tu ciudad esté lista.";
 
 // Límites del acceso gratis.
 export const MAX_FREE_DOWNLOADS = 5;
