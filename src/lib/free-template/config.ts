@@ -24,6 +24,11 @@ export const CONSENT_NEWSLETTER =
 // correo, para no revelar quién está suscrito.
 export const MSG_CHECK_EMAIL = "Revisa tu correo: si todo está bien, te llega el enlace en unos minutos.";
 export const MSG_CITY_SOON = "Esa ciudad llega pronto";
+// El correo ya tiene su guía (una por correo).
+export const MSG_ALREADY_REGISTERED =
+  "¡Ups! Este correo ya está registrado. Revisa tu bandeja de entrada y la pestaña Promociones: ahí está tu guía.";
+export const msgAlreadyResent = (cityName: string) =>
+  `¡Ups! Este correo ya está registrado. Te volvimos a enviar el enlace de tu guía de ${cityName}: revisa tu bandeja de entrada y la pestaña Promociones.`;
 export const MSG_WAITLIST_DONE = "¡Listo! Te avisamos cuando la plantilla de tu ciudad esté lista.";
 
 // Límites del acceso gratis.

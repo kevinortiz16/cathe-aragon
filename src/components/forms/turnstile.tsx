@@ -63,7 +63,8 @@ export function Turnstile({
         widgetId = window.turnstile.render(ref.current, {
           sitekey: siteKey,
           theme,
-          size: "flexible",
+          // "flexible" mide mínimo 300px: en celulares angostos se saldría del recuadro.
+          size: ref.current.offsetWidth >= 300 ? "flexible" : "compact",
           callback: (t: string) => onTokenRef.current(t),
           "expired-callback": () => onTokenRef.current(null),
           "error-callback": () => onTokenRef.current(null),

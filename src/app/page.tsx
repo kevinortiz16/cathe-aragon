@@ -3,8 +3,6 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/tienda/product-card";
-import { SubscribeForm } from "@/components/forms/subscribe-form";
-import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 import { SUB_BRANDS } from "@/lib/sub-brands";
 import type { Post } from "@/types/post";
 import type { Product } from "@/types/product";
@@ -215,52 +213,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Tienda destacada (sin productos y sin suscripción solo quedaría el título) */}
-      {(SUBSCRIBE_ENABLED || (products && products.length > 0)) && (
-      <section className="bg-tatakoa-sand/5 py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-semibold">Plantillas y guías</h2>
-            <Link href="/tienda/plantillas" className="text-sm text-tatakoa-terracotta font-medium hover:underline">
-              Ver todas →
-            </Link>
-          </div>
-
-          {products && products.length > 0 ? (
+      {/* Tienda destacada: solo cuando hay plantillas a la venta */}
+      {products && products.length > 0 && (
+        <section className="bg-tatakoa-sand/5 py-16">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-2xl font-semibold">Plantillas y guías</h2>
+              <Link href="/tienda/plantillas" className="text-sm text-tatakoa-terracotta font-medium hover:underline">
+                Ver todas →
+              </Link>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {products.map((product: Product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
-          ) : (
-            <div className="max-w-xl">
-              <SubscribeForm
-                source="inicio-plantillas"
-                title="Muy pronto: nuestras primeras plantillas"
-                text="Déjanos tu email y te avisamos el día que salgan."
-                buttonLabel="Avísame"
-                successText="¡Listo! Te avisamos el día del lanzamiento."
-              />
-            </div>
-          )}
-        </div>
-      </section>
-      )}
-
-      {/* Lista de emails */}
-      {SUBSCRIBE_ENABLED && (
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="rounded-3xl bg-tatakoa-charcoal p-8 md:p-12">
-          <SubscribeForm
-            source="inicio"
-            tone="dark"
-            title="Los planes de la semana, en tu correo"
-            text="Cada semana, los mejores planes de DC, New York y Miami antes del fin de semana. Sin spam."
-            buttonLabel="Quiero los planes"
-            successText="¡Listo! Te escribimos antes del fin de semana."
-          />
-        </div>
-      </section>
+          </div>
+        </section>
       )}
     </div>
   );

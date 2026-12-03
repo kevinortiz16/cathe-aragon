@@ -9,10 +9,12 @@ import {
   CONSENT_FREE_TEMPLATE,
   CONSENT_NEWSLETTER,
   FREE_TEMPLATE_CITIES,
+  MSG_ALREADY_REGISTERED,
   MSG_CHECK_EMAIL,
   MSG_CITY_SOON,
   MSG_WAITLIST_DONE,
   RESEND_COOLDOWN_MS,
+  msgAlreadyResent,
 } from "@/lib/free-template/config";
 import { getFreeProductsByCity, isPromoActive, newToken } from "@/lib/free-template/server";
 import { sendFreeTemplateEmail } from "@/lib/email/send-free-template";
@@ -87,6 +89,15 @@ export async function POST(request: Request) {
 
     if (!city || !product) return generic();
 
+    // ¿Este correo ya recibió su guía? Se le avisa en vez del mensaje de siempre.
+    const { data: prior, error: priorError } = await admin
+      .from("entitlements")
+      .select("id")
+      .eq("subscriber_id", subscriber.id)
+      .maybeSingle();
+    if (priorError) throw priorError;
+    const already = (message: string) => NextResponse.json({ success: true, message });
+
     // Reservar el envío: solo si el último correo fue hace 10 min o más.
     // Es un UPDATE condicional, así dos peticiones simultáneas no envían dos veces.
     const now = new Date();
@@ -98,7 +109,7 @@ export async function POST(request: Request) {
       .or(`last_email_at.is.null,last_email_at.lt."${cutoff}"`)
       .select("id");
     if (claimError) throw claimError;
-    if (!claimed?.length) return generic(); // envío reciente: no reenviar ni rotar
+    if (!claimed?.length) return prior ? already(MSG_ALREADY_REGISTERED) : generic(); // envío reciente: no reenviar ni rotar
 
     const { token, hash } = newToken();
     const target = await createOrRotateEntitlement(admin, subscriber.id, product.id, hash);
@@ -120,6 +131,7 @@ export async function POST(request: Request) {
         .eq("id", subscriber.id);
     }
 
+    if (prior) return already(sent ? msgAlreadyResent(getCityLabel(target.city ?? city)) : MSG_ALREADY_REGISTERED);
     return generic();
   } catch (err) {
     console.error("[subscribe] Error:", err);
