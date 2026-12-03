@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/components/analytics/gtag";
 
@@ -18,8 +17,6 @@ export function BuyButton({
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const router = useRouter();
-  const pathname = usePathname();
 
   const handleBuy = async () => {
     setLoading(true);
@@ -36,11 +33,6 @@ export function BuyButton({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productId }),
       });
-
-      if (res.status === 401) {
-        router.push(`/login?next=${encodeURIComponent(pathname)}`);
-        return;
-      }
 
       const data = await res.json();
       if (data.url) {

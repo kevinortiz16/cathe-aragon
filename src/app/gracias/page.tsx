@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getStripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
-import { fulfillCheckoutSession, isSessionFulfillable } from "@/lib/orders/fulfill";
+import { fulfillCheckoutSession, isSessionFulfillable, sessionEmail } from "@/lib/orders/fulfill";
 import { DownloadButton } from "@/components/tienda/download-button";
 import { PurchaseEvent } from "@/components/analytics/purchase-event";
 
@@ -30,27 +30,26 @@ export default async function GraciasPage({ searchParams }: PageProps) {
     return (
       <Message
         title="No encontramos tu compra"
-        text="Si acabas de pagar, revisa Mis compras en unos minutos o escríbenos desde Contacto."
+        text="Si acabas de pagar, revisa tu correo en unos minutos o escríbenos desde Contacto."
       />
     );
   }
 
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const isOwner = !!user && session.metadata?.user_id === user.id;
 
   // "paid" o "no_payment_required" (cupón del 100 %); "unpaid" sigue en proceso.
   if (!isSessionFulfillable(session)) {
     return (
       <Message
         title="Tu pago está en proceso"
-        text="Te avisaremos por email cuando se confirme. La descarga aparecerá en Mis compras."
+        text="Cuando se confirme te enviaremos el enlace de descarga a tu correo."
       />
     );
   }
 
   // Por si el webhook todavía no llegó: deja la orden completada ya mismo.
   await fulfillCheckoutSession(session);
+  const email = sessionEmail(session);
 
   const productId = session.metadata?.product_id;
   const { data: product } = productId
@@ -70,22 +69,24 @@ export default async function GraciasPage({ searchParams }: PageProps) {
         </p>
       )}
 
-      {product && isOwner ? (
-        <div className="flex flex-col items-center gap-4">
-          <DownloadButton productId={product.id} label="Descargar ahora" />
-          <Link href="/cuenta/compras" className="text-sm text-tatakoa-terracotta font-medium hover:underline">
-            Ver todas mis compras →
-          </Link>
+      {/* El id de la sesión de Stripe es la prueba de compra: no hace falta cuenta. */}
+      {product && (
+        <div className="flex flex-col items-center">
+          <DownloadButton sessionId={session.id} label="Descargar mi guía" />
         </div>
-      ) : (
-        <Link href="/login?next=/cuenta/compras" className="text-tatakoa-terracotta font-medium hover:underline">
-          Inicia sesión para descargar →
-        </Link>
       )}
 
-      <p className="text-xs text-tatakoa-charcoal/50 mt-10">
-        Stripe te envía el recibo por email. Tu descarga queda guardada en Mis compras.
+      <p className="text-sm text-tatakoa-charcoal/60 mt-10">
+        {email ? (
+          <>
+            Te enviamos el enlace de descarga a <strong>{email}</strong>. Guarda ese correo: sirve
+            para descargar tu guía cuando quieras.
+          </>
+        ) : (
+          "Te enviamos el enlace de descarga a tu correo."
+        )}
       </p>
+      <p className="text-xs text-tatakoa-charcoal/50 mt-3">Stripe te envía el recibo por separado.</p>
 
       {product && (
         <PurchaseEvent

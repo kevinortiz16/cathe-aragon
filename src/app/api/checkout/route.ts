@@ -4,6 +4,7 @@ import { getStripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCheckoutBaseUrl } from "@/lib/site";
+import { ownerFilter } from "@/lib/orders/owner";
 
 const MSG_STRIPE_NETWORK =
   "No pudimos conectar con el sistema de pagos. Revisa tu conexión e intenta de nuevo en un momento.";
@@ -18,12 +19,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Usuario: siempre desde la sesión (cookies).
+    // La cuenta es opcional: sin sesión, Stripe pide el correo y la orden
+    // queda ligada a ese correo (ver fulfillCheckoutSession).
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: "Debes iniciar sesión" }, { status: 401 });
-    }
 
     // Datos: con el cliente admin, sin depender de RLS. Para COMPRAR el
     // producto sí debe estar activo.
@@ -51,22 +50,24 @@ export async function POST(request: Request) {
       );
     }
 
-    // Si ya lo compró, lo mandamos a sus compras en vez de cobrarle de nuevo.
-    const { data: owned, error: ownedError } = await admin
-      .from("orders")
-      .select("id")
-      .eq("user_id", user.id)
-      .eq("product_id", product.id)
-      .eq("status", "completed")
-      .limit(1)
-      .maybeSingle();
+    // Con sesión: si ya lo compró, lo mandamos a sus compras en vez de cobrarle de nuevo.
+    if (user) {
+      const { data: owned, error: ownedError } = await admin
+        .from("orders")
+        .select("id")
+        .or(ownerFilter(user))
+        .eq("product_id", product.id)
+        .eq("status", "completed")
+        .limit(1)
+        .maybeSingle();
 
-    if (ownedError) {
-      console.error("[checkout] Error al revisar compras previas:", ownedError);
-      return NextResponse.json({ error: MSG_SERVER_ERROR }, { status: 500 });
-    }
-    if (owned) {
-      return NextResponse.json({ url: "/cuenta/compras" });
+      if (ownedError) {
+        console.error("[checkout] Error al revisar compras previas:", ownedError);
+        return NextResponse.json({ error: MSG_SERVER_ERROR }, { status: 500 });
+      }
+      if (owned) {
+        return NextResponse.json({ url: "/cuenta/compras" });
+      }
     }
 
     const baseUrl = getCheckoutBaseUrl();
@@ -85,14 +86,14 @@ export async function POST(request: Request) {
             quantity: 1,
           },
         ],
-        customer_email: user.email ?? undefined,
-        client_reference_id: user.id,
+        customer_email: user?.email ?? undefined,
+        client_reference_id: user?.id,
         allow_promotion_codes: true,
         success_url: `${baseUrl}/gracias?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${baseUrl}/tienda/${product.slug}?canceled=true`,
         metadata: {
           product_id: product.id,
-          user_id: user.id,
+          ...(user ? { user_id: user.id } : {}),
         },
       });
     } catch (err) {
@@ -109,7 +110,8 @@ export async function POST(request: Request) {
     }
 
     const { error: insertError } = await admin.from("orders").insert({
-      user_id: user.id,
+      user_id: user?.id ?? null,
+      email: user?.email?.toLowerCase() ?? null,
       product_id: product.id,
       stripe_session_id: session.id,
       status: "pending",

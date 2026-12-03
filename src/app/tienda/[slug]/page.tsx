@@ -10,6 +10,7 @@ import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 import type { Product } from "@/types/product";
 import type { Metadata } from "next";
 import { RemoteImage } from "@/components/ui/remote-image";
+import { ownerFilter } from "@/lib/orders/owner";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -67,7 +68,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
     const { data: order } = await supabase
       .from("orders")
       .select("id")
-      .eq("user_id", user.id)
+      .or(ownerFilter(user))
       .eq("product_id", product.id)
       .eq("status", "completed")
       .limit(1)

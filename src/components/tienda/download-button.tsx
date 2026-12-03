@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
+// Con productId: compra de la cuenta. Con sessionId: compra sin cuenta (sesión de Stripe).
 export function DownloadButton({
   productId,
+  sessionId,
   label = "Descargar",
 }: {
-  productId: string;
+  productId?: string;
+  sessionId?: string;
   label?: string;
 }) {
   const [loading, setLoading] = useState(false);
@@ -20,7 +23,7 @@ export function DownloadButton({
       const res = await fetch("/api/download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId }),
+        body: JSON.stringify(sessionId ? { sessionId } : { productId }),
       });
       const data = await res.json();
       if (data.url) {

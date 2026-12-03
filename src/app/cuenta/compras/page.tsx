@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { formatPrice } from "@/lib/format";
 import { DownloadButton } from "@/components/tienda/download-button";
+import { ownerFilter } from "@/lib/orders/owner";
 
 export const metadata = {
   title: "Mis compras | TATAKOA",
@@ -24,7 +25,7 @@ export default async function ComprasPage() {
   const { data: orders, error } = await admin
     .from("orders")
     .select("id, status, amount_cents, created_at, products(id, name, slug, file_format)")
-    .eq("user_id", user.id)
+    .or(ownerFilter(user))
     .eq("status", "completed")
     .order("created_at", { ascending: false });
 
