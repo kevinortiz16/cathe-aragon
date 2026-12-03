@@ -10,10 +10,6 @@ import { SUBSCRIBE_ENABLED } from "@/lib/flags";
 import type { Product } from "@/types/product";
 import type { Metadata } from "next";
 import { RemoteImage } from "@/components/ui/remote-image";
-import { FreeTemplateForm } from "@/components/free-template/free-template-form";
-import { isFreeTemplateCity, type FreeTemplateCity } from "@/lib/free-template/config";
-import { getFreeProductsByCity, isPromoActive } from "@/lib/free-template/server";
-import { normalizeCitySlug } from "@/lib/cities";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -78,14 +74,6 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
       .maybeSingle();
     owned = !!order;
   }
-
-  // Guía del mes: además de comprarla, se puede recibir gratis al suscribirse (mientras dure la promo).
-  const guideCity = normalizeCitySlug(product.city ?? "");
-  const subscriberOffer =
-    SUBSCRIBE_ENABLED && product.free_for_subscribers && isFreeTemplateCity(guideCity) && (await isPromoActive());
-  const freeCities = subscriberOffer
-    ? (Object.keys(await getFreeProductsByCity()) as FreeTemplateCity[])
-    : [];
 
   const previews = (product.preview_images ?? []).filter(Boolean);
 
@@ -158,19 +146,6 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
           />
         )}
       </div>
-
-      {subscriberOffer && (
-        <section className="mt-8 rounded-3xl bg-tatakoa-charcoal text-white p-6 md:p-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-tatakoa-sand mb-4">
-            O recíbela gratis
-          </p>
-          <FreeTemplateForm
-            source="tienda"
-            availableCities={freeCities}
-            defaultCity={guideCity as FreeTemplateCity}
-          />
-        </section>
-      )}
 
       {product.long_description && (
         <div className="prose max-w-none mt-8 prose-headings:font-semibold prose-a:text-tatakoa-terracotta">
